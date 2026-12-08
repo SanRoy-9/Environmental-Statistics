@@ -1,0 +1,96 @@
+---
+title: "Homework solutions"
+subtitle: "Environmental Statistics 1"
+author: "Jane Doe and Joe Bloke"
+date: 02/29/2040
+date-format: "D MMM YYYY"
+format:
+  html:
+    html-math-method: mathjax
+  pdf:
+    keep-tex: false
+    include-in-header: 
+       text: |
+         \usepackage{fvextra}
+         \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+         \DefineVerbatimEnvironment{OutputCode}{Verbatim}{breaklines,commandchars=\\\{\}}
+pdf-engine: pdflatex
+number-sections: true
+toc: false
+editor: source
+geometry:
+  - top=20mm
+  - left=20mm
+  - bottom=20mm
+  - right=20mm
+monofont: 'Courier New'
+mainfont: 'Times New Roman'
+monofontoptions: 
+  - Scale=0.8
+execute: 
+  cache: true
+knitr:
+  opts_chunk:
+    tidy: false
+---
+
+\frenchspacing
+
+*Lines set in italics are hints and instructions; remove them before handing in the homework.*
+
+*Some general comments:*
+
+1.  *These homework exercises go beyond what you learned in lectures and tutorials! In the real world, you will often work beyond what you know.*
+2.  *Try hard to distinguish between the names of variables in a data set (typically set* `in typewriter font`*) and their scientific meaning. When answering questions and interpreting results, please use the scientific terms, **not** variable names!*
+3.  *Please try to **switch off** all automatic reporting of model selection steps or package warnings, which both only swamp the PDF you generate without providing useful information.*
+4.  *Plots come in two types: (1) those to get an idea of the data: they can be done roughly and without attention to detail; and (2) "production level" plots, as you would want to see them in a publication: those need to be polished, have properly labelled axes (incl. units), legends, error bars and possibly even a caption. Many exercises will ask you to produce both types: first a rough, exploratory plot (e.g. to see whether relationships are linear or not), and later a proper figure including error bars and alike.* Production-level plots should be *(approximately)* square *(unless they represent time series, maps or long boxplots)!*
+5.  *Code is what you need to compute the result. But it is the results that need to be communicated and interpreted. Use terse scientific language to do so. For example, do **not** write that there is "a significant effect of A on B", **but** that "A is 5% smaller than B (p\<0.05)", i.e. always indicate the direction of the differences.*
+6.  *Save a bit of space in the PDF, by setting* `par(mar=c(4,4,1,1))` *before each plot (or find a way to do it globally, and tell me how it is done).*
+7.  *Label plots. (It's a bit annoying, but otherwise you will get into trouble: the different .qmd-files* all *put their plots into the same "figure" folder. If they have no name, Quarto will pick the first and put a figure from the previous homework into your document.)*
+
+Here are the solutions to this week's exercises.
+
+# Exercise
+
+*Repeat here the text of the exercise. Then continue with your own work. If you want, you can set the question in italics, using asteriscs, and your answers in plain text.*
+
+Like so.
+
+## Sub-exercise
+
+*Use any number of hash keys (#) to indicate the level of heading.* *Set code in code chunks, indicated by a triple-backtick (\`\`\`) in the beginning and end, and an r in curly brackets ({r}) to indicate the language presented.*
+
+```{r}
+#| label: fig-first-code-chunk
+#| fig.width: 5
+#| fig.height: 5
+#| eval: true
+#| echo: true
+#| fig-cap: "This is a figure caption. Use it to describe the figure itself. It automatically leads to a centred figure."
+# use #| for specific settings, such as not executing or showing code, or for changing the dimensions of the figures.
+
+hist(rnorm(199), las=1)
+```
+
+You can refer to this figure using the specified label, e.g. @fig-first-code-chunk. To do so, the `label` must start with `fig-` and must be a single phrase (i.e. without spaces). This and further tricks can be found [here](https://pawan1198.github.io/r-cheatsheets/part-1/02-quarto.html).
+
+## Adding links
+
+*This is done by putting the text with the link into square brackets, followed by round brackets with the actual URL: [link to markdown syntax](https://www.markdownguide.org/basic-syntax/).*
+
+```{r}
+?options
+pi 
+print(pi, digits=22) # maximal number of digits in R
+print(4*(4*atan(1/5) - atan(1/239)), digits=22) # old approximation to pi
+```
+
+
+Further points for your homework report (I know I wrote this already on page 1, but somehow people keep ignoring it):
+
+  1. Make the report look nice! Prevent endless pages filled with plotted data or verbose output of functions. Suppress warnings and alike, use `eval: false` to only show code but not the output.
+  2. Make figures look nice, too! Plots, in most situations, should be **square**. Choose reasonable and readable labels and captions. Make sure the units on the axes make sense to the reader (e.g. back-transform if you have transformed them before).
+  3. I want to see your code! Don't set `echo: false` for all your code and only show me the output.
+  4. Plotting interactions is difficult. This requires some sort of 3-dimensional representation. Still, this is what is needed if we want to understand a statistical interaction. 
+  5. Choose your words carefully. A "linear model" is not the same as a "linear function".
+  6. Write about the finding, not about the figure or model. *Wrong*: "Fig. 3 shows a significant effect of age." *Right*: Age has a significantly positive effect (Fig. 3)."
